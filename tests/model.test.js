@@ -83,6 +83,12 @@ test("percentLabel shows a percentage or a dash", () => {
   assert.equal(Model.percentLabel(120), "100%")
 })
 
+test("percentValue shows the bare number or a dash", () => {
+  assert.equal(Model.percentValue(38), "38")
+  assert.equal(Model.percentValue(-1), "--")
+  assert.equal(Model.percentValue(120), "100")
+})
+
 test("formats single and paired memory sizes", () => {
   assert.equal(Model.formatKib(512), "512 KiB")
   assert.equal(Model.formatKib(1536), "1.5 MiB")

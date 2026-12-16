@@ -131,11 +131,16 @@ function appendHistory(history, value, limit) {
   return next
 }
 
-function percentLabel(percent, fmt) {
+function percentValue(percent, fmt) {
   var f = formatter(fmt)
   var n = Number(percent)
   if (!isFinite(n) || n < 0) return "--"
-  return f(clamp(Math.round(n), 0, 100)) + "%"
+  return f(clamp(Math.round(n), 0, 100))
+}
+
+function percentLabel(percent, fmt) {
+  var value = percentValue(percent, fmt)
+  return value === "--" ? value : value + "%"
 }
 
 function formatKib(kb, fmt) {
@@ -210,6 +215,7 @@ if (typeof module !== "undefined") {
     memoryPercent: memoryPercent,
     cpuPercent: cpuPercent,
     appendHistory: appendHistory,
+    percentValue: percentValue,
     percentLabel: percentLabel,
     formatKib: formatKib,
     formatPairKib: formatPairKib,

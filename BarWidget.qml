@@ -27,7 +27,7 @@ BarWidget {
   // preview the alert state.
   property int warnPercent: Math.max(1, Math.min(100, Math.round(Number(setting("warnPercent", 90)) || 90)))
   readonly property int maxHistory: 60
-  readonly property real meterWidth: Style.space(56)
+  readonly property real meterWidth: Style.space(46)
 
   property int cpuPercent: -1
   property int ramPercent: -1
@@ -54,6 +54,9 @@ BarWidget {
 
   readonly property string cpuValue: Model.percentLabel(cpuPercent, Commons.I18n.formatNumber)
   readonly property string ramValue: Model.percentLabel(ramReady ? ramPercent : -1, Commons.I18n.formatNumber)
+  // The bar carries bare numbers; the popup and tooltip keep the % sign.
+  readonly property string cpuBarValue: Model.percentValue(cpuPercent, Commons.I18n.formatNumber)
+  readonly property string ramBarValue: Model.percentValue(ramReady ? ramPercent : -1, Commons.I18n.formatNumber)
 
   readonly property string tooltipText: {
     var lines = []
@@ -210,10 +213,11 @@ BarWidget {
 
         Text {
           id: cpuText
-          anchors.right: parent.right
+          anchors.left: cpuIcon.right
+          anchors.leftMargin: Style.space(4)
           anchors.verticalCenter: parent.verticalCenter
           textFormat: Text.PlainText
-          text: root.cpuValue
+          text: root.cpuBarValue
           color: root.cpuUrgent ? button.activeColor : button.foreground
           font.family: button.fontFamily
           font.pixelSize: Style.font.body
@@ -285,10 +289,11 @@ BarWidget {
 
         Text {
           id: ramText
-          anchors.right: parent.right
+          anchors.left: ramIcon.right
+          anchors.leftMargin: Style.space(4)
           anchors.verticalCenter: parent.verticalCenter
           textFormat: Text.PlainText
-          text: root.ramValue
+          text: root.ramBarValue
           color: root.ramUrgent ? button.activeColor : button.foreground
           font.family: button.fontFamily
           font.pixelSize: Style.font.body
