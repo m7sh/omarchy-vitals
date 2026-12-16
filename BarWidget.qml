@@ -27,7 +27,6 @@ BarWidget {
   // preview the alert state.
   property int warnPercent: Math.max(1, Math.min(100, Math.round(Number(setting("warnPercent", 90)) || 90)))
   readonly property int maxHistory: 60
-  readonly property real meterWidth: Style.space(46)
 
   property int cpuPercent: -1
   property int ramPercent: -1
@@ -188,19 +187,18 @@ BarWidget {
     id: horizontalRow
     visible: !root.vertical
     anchors.centerIn: parent
-    spacing: Style.space(6)
+    spacing: Style.space(4)
 
     Column {
       id: cpuColumn
       spacing: Style.space(2)
 
-      Item {
-        width: root.meterWidth
-        height: Math.max(cpuIcon.implicitHeight, cpuText.implicitHeight)
+      Row {
+        id: cpuHeader
+        spacing: Style.space(4)
 
         OpticalGlyph {
           id: cpuIcon
-          anchors.left: parent.left
           anchors.verticalCenter: parent.verticalCenter
           width: Style.bar.iconSize
           height: Style.bar.iconSize
@@ -213,8 +211,6 @@ BarWidget {
 
         Text {
           id: cpuText
-          anchors.left: cpuIcon.right
-          anchors.leftMargin: Style.space(4)
           anchors.verticalCenter: parent.verticalCenter
           textFormat: Text.PlainText
           text: root.cpuBarValue
@@ -230,7 +226,7 @@ BarWidget {
       }
 
       Rectangle {
-        width: parent.width
+        width: cpuHeader.width
         height: Math.max(2, Style.space(2))
         radius: height / 2
         color: Util.alpha(button.foreground, 0.14)
@@ -268,15 +264,15 @@ BarWidget {
     }
 
     Column {
+      id: ramColumn
       spacing: Style.space(2)
 
-      Item {
-        width: root.meterWidth
-        height: Math.max(ramIcon.implicitHeight, ramText.implicitHeight)
+      Row {
+        id: ramHeader
+        spacing: Style.space(4)
 
         OpticalGlyph {
           id: ramIcon
-          anchors.left: parent.left
           anchors.verticalCenter: parent.verticalCenter
           width: Style.bar.iconSize
           height: Style.bar.iconSize
@@ -289,8 +285,6 @@ BarWidget {
 
         Text {
           id: ramText
-          anchors.left: ramIcon.right
-          anchors.leftMargin: Style.space(4)
           anchors.verticalCenter: parent.verticalCenter
           textFormat: Text.PlainText
           text: root.ramBarValue
@@ -306,7 +300,7 @@ BarWidget {
       }
 
       Rectangle {
-        width: parent.width
+        width: ramHeader.width
         height: Math.max(2, Style.space(2))
         radius: height / 2
         color: Util.alpha(button.foreground, 0.14)
