@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "mush.vitals",
+  "name": "Vitals",
+  "version": "1.0.0",
+  "author": "mush",
+  "license": "MIT",
+  "description": "Compact live CPU and memory meters in the Omarchy bar, with history charts and load details in a popup.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Vitals",
+    "description": "CPU and memory usage as two slim meters, with a detail card showing history, cores, load average and swap.",
+    "category": "System",
+    "aliases": [
+      "cpu",
+      "ram",
+      "memory",
+      "system monitor",
+      "vitals"
+    ],
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "interval": 2,
+      "warnPercent": 90
+    },
+    "schema": [
+      {
+        "key": "interval",
+        "type": "integer",
+        "label": "Refresh interval (seconds)",
+        "description": "How often CPU and memory are sampled.",
+        "min": 1,
+        "max": 60,
+        "step": 1,
+        "defaultValue": 2
+      },
+      {
+        "key": "warnPercent",
+        "type": "integer",
+        "label": "Alert threshold (%)",
+        "description": "Turn a meter urgent when CPU or memory reaches this percentage.",
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "defaultValue": 90
+      }
+    ]
+  }
+}

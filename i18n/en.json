@@ -1,0 +1,24 @@
+{
+  "tooltip.cpu": {
+    "one": "CPU %1 · %2 core",
+    "other": "CPU %1 · %2 cores"
+  },
+  "tooltip.cpuOnly": "CPU %1",
+  "tooltip.ram": "Memory %1 · %2",
+  "tooltip.load": "Load %1 · %2 · %3",
+  "tooltip.swap": "Swap %1",
+  "tooltip.hint": "Click for details · Right-click for btop · Middle-click to refresh",
+  "popup.title": "Vitals",
+  "popup.uptime": "up %1",
+  "popup.cpu": "CPU",
+  "popup.memory": "Memory",
+  "popup.cores": {
+    "one": "%1 core",
+    "other": "%1 cores"
+  },
+  "popup.load": "Load average",
+  "popup.loadValue": "%1 · %2 · %3",
+  "popup.swap": "Swap",
+  "popup.history": "last %1",
+  "popup.now": "now"
+}
