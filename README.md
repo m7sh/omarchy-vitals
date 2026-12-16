@@ -13,6 +13,12 @@ at `warnPercent` (90% by default).
 On a vertical bar the two chips stack side by side with their micro meters
 underneath, and the tooltip carries the numbers.
 
+## Install
+
+```bash
+omarchy plugin add https://github.com/m7sh/omarchy-vitals.git --enable
+```
+
 ## How it reads
 
 One `cat` per sample reads `/proc/stat`, `/proc/meminfo`, `/proc/loadavg`
